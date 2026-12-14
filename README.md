@@ -30,7 +30,6 @@ Kernel values supported: -2, -1, 0, +1, +2 (8-bit two's complement). Stream leng
 ```
 rtl/        Synthesisable Verilog sources
 tb/         Testbench (TB_elements.v)
-sim/        Simulation helper script
 docs/       RTL architecture and timing waveform PDFs; test screenshots in docs/images/
 reports/    Vivado post-implementation utilization report
 ```
@@ -41,7 +40,6 @@ The testbench `tb/TB_elements.v` (top: `TB_elements`) is self-checking and runs 
 For example, image `10..90` with kernel `[-1 -1 -1; 0 0 0; +1 +1 +1]` has expected convolution **180**.
 
 - **Vivado:** add `rtl/*.v` as design sources and `tb/TB_elements.v` as a simulation source, set `TB_elements` as top.
-- **Icarus Verilog:** `./sim/run_iverilog.sh` (untested helper).
 
 Recorded result: 5/5 tests passed (see `docs/images/Summary_test_case.png`, `Test_case1..5.png`).
 A 32x32 image run (Sobel Gx, 30x30 = 900 windows) also passed 900/900 (`docs/images/Image_matrix_output.png`,
